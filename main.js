@@ -166,12 +166,52 @@
 
     // ─── SKILLS TABS ───
     function showSkill(key, btn) {
-      document.querySelectorAll('.skill-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.skill-tab').forEach(t => t.classList.remove('active'));
-      document.getElementById('sk-' + key).classList.add('active');
+      var wrap = document.getElementById('skillPanels');
+      var label = document.getElementById('skillsCurrent');
+      document.querySelectorAll('.skill-tab').forEach(function(t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      var tabs = document.querySelector('.skills-tabs');
+      if (tabs) tabs.classList.remove('hint');
+      if (key === 'all') {
+        if (wrap) wrap.classList.add('show-all');
+        document.querySelectorAll('.skill-panel').forEach(function(p) { p.classList.add('active'); });
+        var total = document.querySelectorAll('.skill-panel .stag').length;
+        if (label) label.textContent = 'All skills (' + total + ')';
+        return;
+      }
+      if (wrap) wrap.classList.remove('show-all');
+      document.querySelectorAll('.skill-panel').forEach(function(p) { p.classList.remove('active'); });
+      var panel = document.getElementById('sk-' + key);
+      panel.classList.add('active');
+      if (label) {
+        var n = panel.querySelectorAll('.stag').length;
+        label.textContent = 'Skills in ' + (panel.getAttribute('data-title') || '').replace(/&amp;/g, '&') + ' (' + n + ')';
+      }
+      if (window.innerWidth < 900 && label) label.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    // add skill counts to each tab and a short pulse hint
+    (function initSkillTabs() {
+      var tabs = document.querySelectorAll('.skill-tab');
+      if (!tabs.length) return;
+      tabs.forEach(function(t) {
+        t.setAttribute('role', 'tab');
+        var m = (t.getAttribute('onclick') || '').match(/showSkill\('(\w+)'/);
+        if (!m) return;
+        var n = m[1] === 'all'
+          ? document.querySelectorAll('.skill-panel .stag').length
+          : document.querySelectorAll('#sk-' + m[1] + ' .stag').length;
+        var c = document.createElement('span');
+        c.className = 'tab-count';
+        c.textContent = n;
+        t.appendChild(c);
+      });
+      var active = document.querySelector('.skill-tab.active');
+      if (active) showSkill(active.getAttribute('onclick').match(/showSkill\('(\w+)'/)[1], active);
+      var row = document.querySelector('.skills-tabs');
+      if (row) setTimeout(function() { row.classList.add('hint'); }, 900);
+    })();
 
     // ─── TYPEWRITER (hero tag) ───
     (function typewriter() {

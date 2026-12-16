@@ -771,3 +771,22 @@
       .nav-links a { white-space: nowrap; }
       .page-main { padding-top: 7rem; }
     }
+
+    /* ─── SKILLS PAGE GUIDANCE ─── */
+    .skills-intro { color: var(--muted2); font-size: 0.92rem; max-width: 720px; margin: -0.5rem 0 1.6rem; line-height: 1.7; }
+    .skills-intro strong { color: var(--text); font-weight: 500; }
+    .skills-step { display: flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted2); margin-bottom: 0.9rem; }
+    .skills-step .step-num { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--cyan); color: var(--cyan); display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; letter-spacing: 0; }
+    .skills-step-2 { margin-top: 0.4rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
+    .skills-step-2 #skillsCurrent { color: var(--text); }
+    .skill-tab { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .skill-tab .tab-count { font-size: 0.6rem; padding: 0.05rem 0.4rem; border-radius: 10px; background: rgba(255,255,255,0.06); color: var(--muted2); letter-spacing: 0; }
+    .skill-tab.active .tab-count { background: rgba(0,212,255,0.15); color: var(--cyan); }
+    .skill-tab:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+    .skill-tab-all { border-style: dashed; }
+    .skills-tabs.hint .skill-tab:not(.active) { animation: tabHint 1.6s ease-in-out 2; }
+    @keyframes tabHint { 0%,100% { border-color: var(--border); } 50% { border-color: rgba(0,212,255,0.55); } }
+    .skill-panels.show-all .skill-panel { display: block; margin-bottom: 2rem; }
+    .skill-panels.show-all .skill-panel::before { content: attr(data-title); display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.8rem; }
+    .skill-panel.active .stag { animation: stagIn 0.35s ease-out both; }
+    @keyframes stagIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

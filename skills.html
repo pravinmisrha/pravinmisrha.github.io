@@ -59,7 +59,9 @@
         <h2 class="sec-title">Skills</h2>
         <div class="sec-line"></div>
       </div>
-      <div class="skills-tabs reveal">
+      <p class="skills-intro reveal">Skills are grouped into <strong>13 categories</strong>. Pick a category below to see the skills in it, or press <strong>Show all</strong> to see everything on one page.</p>
+      <div class="skills-step reveal"><span class="step-num">1</span> Choose a category</div>
+      <div class="skills-tabs reveal" role="tablist" aria-label="Skill categories">
         <button class="skill-tab active" onclick="showSkill('net', this)">Networking</button>
         <button class="skill-tab" onclick="showSkill('cloud', this)">Cloud &amp; IAM</button>
         <button class="skill-tab" onclick="showSkill('sec', this)">Security</button>
@@ -73,10 +75,13 @@
         <button class="skill-tab" onclick="showSkill('splunk', this)">Splunk</button>
         <button class="skill-tab" onclick="showSkill('aidc', this)">AI-Ready DC</button>
         <button class="skill-tab" onclick="showSkill('pqc', this)">PQC Readiness</button>
+        <button class="skill-tab skill-tab-all" onclick="showSkill('all', this)">Show all</button>
       </div>
 
+      <div class="skills-step skills-step-2"><span class="step-num">2</span> <span id="skillsCurrent">Skills in Networking</span></div>
+      <div class="skill-panels" id="skillPanels">
       <!-- Networking -->
-      <div class="skill-panel active" id="sk-net">
+      <div class="skill-panel active" id="sk-net" data-title="Networking">
         <div class="skill-tags-cloud">
           <span class="stag">Cisco ACI</span>
           <span class="stag">Nexus Switches</span>
@@ -102,7 +107,7 @@
       </div>
 
       <!-- Cloud & IAM -->
-      <div class="skill-panel" id="sk-cloud">
+      <div class="skill-panel" id="sk-cloud" data-title="Cloud &amp; IAM">
         <div class="skill-tags-cloud">
           <span class="stag o">Azure Networking</span>
           <span class="stag o">Hub-Spoke Architecture</span>
@@ -124,7 +129,7 @@
       </div>
 
       <!-- Security (Firewalls & NAC) -->
-      <div class="skill-panel" id="sk-sec">
+      <div class="skill-panel" id="sk-sec" data-title="Security">
         <div class="skill-tags-cloud">
           <span class="stag p">Zero Trust Architecture</span>
           <span class="stag p">Network Segmentation</span>
@@ -152,7 +157,7 @@
       </div>
 
       <!-- Security Architecture & Frameworks -->
-      <div class="skill-panel" id="sk-secarch">
+      <div class="skill-panel" id="sk-secarch" data-title="Security Architecture">
         <div class="skill-tags-cloud">
           <span class="stag p">CISO-Level Security Strategy</span>
           <span class="stag p">Security Architecture Review</span>
@@ -175,7 +180,7 @@
       </div>
 
       <!-- Cybersecurity -->
-      <div class="skill-panel" id="sk-cyber">
+      <div class="skill-panel" id="sk-cyber" data-title="Cybersecurity">
         <div class="skill-tags-cloud">
           <span class="stag p">Threat Modelling (STRIDE / PASTA)</span>
           <span class="stag p">Attack Surface Analysis</span>
@@ -198,7 +203,7 @@
       </div>
 
       <!-- DevSecOps -->
-      <div class="skill-panel" id="sk-devsecops">
+      <div class="skill-panel" id="sk-devsecops" data-title="DevSecOps">
         <div class="skill-tags-cloud">
           <span class="stag g">SAST (Static Application Security Testing)</span>
           <span class="stag g">DAST (Dynamic Application Security Testing)</span>
@@ -221,7 +226,7 @@
       </div>
 
       <!-- Network Automation -->
-      <div class="skill-panel" id="sk-auto">
+      <div class="skill-panel" id="sk-auto" data-title="Automation">
         <div class="skill-tags-cloud">
           <span class="stag g">Python</span>
           <span class="stag g">Ansible</span>
@@ -250,7 +255,7 @@
       </div>
 
       <!-- Operations -->
-      <div class="skill-panel" id="sk-ops">
+      <div class="skill-panel" id="sk-ops" data-title="Operations">
         <div class="skill-tags-cloud">
           <span class="stag">High-Severity Incident Management (P1/P2)</span>
           <span class="stag">NOC Integration</span>
@@ -270,7 +275,7 @@
       </div>
 
       <!-- AI Networking -->
-      <div class="skill-panel" id="sk-ai">
+      <div class="skill-panel" id="sk-ai" data-title="AI Networking">
         <div class="skill-tags-cloud">
           <span class="stag c">AI/ML Traffic Engineering</span>
           <span class="stag c">GPU Cluster Networking</span>
@@ -301,7 +306,7 @@
       </div>
 
       <!-- Cisco pyATS -->
-      <div class="skill-panel" id="sk-pyats">
+      <div class="skill-panel" id="sk-pyats" data-title="Cisco pyATS">
         <div class="skill-tags-cloud">
           <span class="stag g">Cisco pyATS / Genie</span>
           <span class="stag g">Network Test Automation</span>
@@ -319,7 +324,7 @@
       </div>
 
       <!-- Splunk -->
-      <div class="skill-panel" id="sk-splunk">
+      <div class="skill-panel" id="sk-splunk" data-title="Splunk">
         <div class="skill-tags-cloud">
           <span class="stag o">Splunk Enterprise Architecture</span>
           <span class="stag o">Search Head Clustering (SHC)</span>
@@ -343,7 +348,7 @@
       </div>
 
       <!-- PQC Readiness -->
-      <div class="skill-panel" id="sk-pqc">
+      <div class="skill-panel" id="sk-pqc" data-title="PQC Readiness">
         <div class="skill-tags-cloud">
           <span class="stag g">PQC Readiness Assessment</span>
           <span class="stag g">Cryptographic Inventory &amp; CBOM</span>
@@ -364,7 +369,7 @@
       </div>
 
       <!-- AI-Ready DC -->
-      <div class="skill-panel" id="sk-aidc">
+      <div class="skill-panel" id="sk-aidc" data-title="AI-Ready DC">
         <div class="skill-tags-cloud">
           <span class="stag p">AI-Ready DC Architecture</span>
           <span class="stag p">GPU/TPU Pod Network Design</span>
@@ -394,7 +399,8 @@
         </div>
       </div>
 
-        </div>
+        </div><!-- /skill-panels -->
+    </div>
   </section>
     <div class="container"><div class="page-next"><a href="experience.html">← Experience</a><a href="specializations.html">Specializations →</a></div></div>
 
